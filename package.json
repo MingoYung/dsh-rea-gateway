@@ -1,6 +1,6 @@
 {
   "name": "dsh-rea-gateway",
-  "version": "0.1.2",
+  "version": "0.1.4",
   "description": "On-demand REA gateway for DeepSeek Harness: three fixed search, describe and call tools, native controls, cached schemas and durable image results.",
   "keywords": [
     "deepseek-harness",
@@ -19,7 +19,7 @@
   "type": "module",
   "engines": {
     "node": "^22.19.0 || >=24.0.0",
-    "dsh": "0.2.1-rc.4 || 0.2.2-rc.1"
+    "dsh": "0.2.1-rc.4 || 0.2.2-rc.1 || 0.2.2-rc.3 || 0.2.2-rc.5 || 0.3.0-rc.3"
   },
   "exports": {
     ".": {
@@ -81,11 +81,11 @@
     "ajv": "8.20.0"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "4.0.5 || 4.1.0",
-    "@deepseek-ai/schemastery": "3.18.5 || 3.19.0",
-    "@deepseek-ai/dsh-subprocess": "0.2.1-rc.4 || 0.2.2-rc.1",
-    "@deepseek-ai/dsh-typert-protocol": "0.2.1-rc.4 || 0.2.2-rc.1",
-    "@deepseek-ai/dsh-mcp-client": "0.2.1-rc.4 || 0.2.2-rc.1",
+    "@deepseek-ai/cordis": "4.0.5 || 4.1.0 || 4.2.1",
+    "@deepseek-ai/schemastery": "3.18.5 || 3.19.0 || 3.20.1",
+    "@deepseek-ai/dsh-subprocess": "0.2.1-rc.4 || 0.2.2-rc.1 || 0.2.2-rc.3 || 0.2.2-rc.5 || 0.3.0-rc.3",
+    "@deepseek-ai/dsh-typert-protocol": "0.2.1-rc.4 || 0.2.2-rc.1 || 0.2.2-rc.3 || 0.2.2-rc.5 || 0.3.0-rc.3",
+    "@deepseek-ai/dsh-mcp-client": "0.2.1-rc.4 || 0.2.2-rc.1 || 0.2.2-rc.3 || 0.2.2-rc.5 || 0.3.0-rc.3",
     "zod": "^4.1.12"
   },
   "devDependencies": {

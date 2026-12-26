@@ -4,7 +4,7 @@
 
 给 DeepSeek Harness（DSH）提供按需加载的 REA 工具入口：模型常驻看到 `rea_search`、`rea_describe`、`rea_call` 三个工具，完整 REA 参数定义保存在本地缓存，使用时再检索、查看和调用。
 
-本项目派生自 **[kirkchinese/dsh-capability-catalog 0.1.4](https://github.com/kirkchinese/dsh-capability-catalog)**，沿用上游的能力目录设计与实现，并保留原作者及 MIT 许可。这个分支收窄到 REA，加入独立命名、默认配置与 DSH `0.2.1-rc.4` / `0.2.2-rc.1` 适配；详见 [FORK-NOTICE.md](FORK-NOTICE.md)。
+本项目派生自 **[kirkchinese/dsh-capability-catalog 0.1.4](https://github.com/kirkchinese/dsh-capability-catalog)**，沿用上游的能力目录设计与实现，并保留原作者及 MIT 许可。这个分支聚焦 REA，提供独立的命名和默认配置。详见 [FORK-NOTICE.md](FORK-NOTICE.md)。
 
 ## 为什么做这个
 
@@ -43,15 +43,15 @@ flowchart LR
 
 ## 安装
 
-要求 DSH **`0.2.1-rc.4` 或 `0.2.2-rc.1`**，以及可运行 REA 的 Node.js / npm。已实测 Windows；macOS 和 Linux 的启动配置已提供，尚未实测。
+要求 DSH **`0.2.1-rc.4`、`0.2.2-rc.1`、`0.2.2-rc.3`、`0.2.2-rc.5` 或 `0.3.0-rc.3`**，以及可运行 REA 的 Node.js / npm。Windows 已实测。macOS 和 Linux 的启动配置已提供，尚未实测。
 
 同一 DSH profile 内，请勿将本网关与上游能力目录（`@kirkchinese/dsh-capability-catalog`）或 `@kirkchinese/dsh-rea` 同装启用。请先停用或卸载其他 REA 集成，再安装本网关，避免两套目录、开关和连接。本插件不会自动迁移或代为停用这些集成。
 
-1. 从 [GitHub Release v0.1.2](https://github.com/MingoYung/dsh-rea-gateway/releases/tag/v0.1.2) 下载预构建包 `dsh-rea-gateway-0.1.2.tgz`。
+1. 从 [GitHub Release v0.1.4](https://github.com/MingoYung/dsh-rea-gateway/releases/tag/v0.1.4) 下载预构建包 `dsh-rea-gateway-0.1.4.tgz`。
 2. 使用 **DSH Desktop 自带的 `dsh` 命令**安装到桌面 profile：
 
    ```sh
-   dsh plugin --profile desktop add ./dsh-rea-gateway-0.1.2.tgz
+   dsh plugin --profile desktop add ./dsh-rea-gateway-0.1.4.tgz
    ```
 
 3. 在 DSH 中关闭旧的 REA 直连 MCP 注册，例如原先的 `rea-mcp`。保留直连与网关两条注册，会继续把旧的全量定义送给模型。
@@ -78,6 +78,10 @@ flowchart LR
 REA 的状态优先级为 **会话覆盖 → 全局覆盖 → 配置默认值**。“默认”清除当前覆盖并沿用下一层。总开关关闭时，三个入口与索引都停止提供；REA 全局关闭时，某个会话仍可明确设为开启。
 
 关闭状态会拦截调用，也会影响该会话可见的目录。状态保存在 `DSH_HOME/dsh-rea-gateway/toggles.json`；通过界面更改可更新运行状态，手动编辑该文件需要重新加载插件。
+
+## 0.1.4 DSH 兼容更新
+
+新增 DSH `0.2.2-rc.3`、`0.2.2-rc.5` 和 `0.3.0-rc.3` 支持，适配 Cordis 4.2.1 和 Schemastery 3.20.1。测试核对了 DSH 0.3 为图片保留的原始数据和附件引用。新版宿主上通过 26 项测试，覆盖会话开关、按需连接和模拟 MCP 调用。
 
 ## 0.1.2 DSH 兼容更新
 

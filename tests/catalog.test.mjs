@@ -224,7 +224,12 @@ test('local adapter uses the host durable-image projection and retains canonical
   const { call } = createTools(undefined, outcomeCatalog(outcome), NAMES, LIMITS, view, host)
   const execution = { ...exec(), agent: { session: { requestHeader: () => ({ config: { provider: 'local', model: 'vision' } }) } } }
   const result = await call.execute({ id: 'mcp:test/result' }, execution)
-  assert.deepEqual(result, outcome, 'raw image bytes remain canonical')
+  // DSH 0.3 also persists the admitted reference on the lossless image block.
+  const mcpVersion = JSON.parse(readFileSync(new URL(import.meta.resolve('@deepseek-ai/dsh-mcp-client/package.json')), 'utf8'))
+  const expected = mcpVersion.version.startsWith('0.3.')
+    ? { ...outcome, content: [outcome.content[0], { ...image, attachment }, outcome.content[2]] }
+    : outcome
+  assert.deepEqual(result, expected, 'canonical image bytes, references and block order')
   assert.equal(saved.length, 1)
   assert.equal(saved[0].data.toString('base64'), image.data)
   const content = call.output.render({}, result)

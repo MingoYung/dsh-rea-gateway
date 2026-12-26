@@ -4,7 +4,7 @@
 
 An on-demand REA tool gateway for DeepSeek Harness (DSH). The model sees three persistent tools—`rea_search`, `rea_describe`, and `rea_call`—while full REA parameter schemas stay in a local catalog and are read when needed.
 
-This project is derived from **[kirkchinese/dsh-capability-catalog 0.1.4](https://github.com/kirkchinese/dsh-capability-catalog)**. It retains the upstream catalog design, implementation, original attribution, and MIT license. This fork focuses on REA, with separate names, defaults, and integration with DSH `0.2.1-rc.4` / `0.2.2-rc.1`. See [FORK-NOTICE.md](FORK-NOTICE.md).
+This project is derived from **[kirkchinese/dsh-capability-catalog 0.1.4](https://github.com/kirkchinese/dsh-capability-catalog)**. It retains the upstream catalog design, implementation, original attribution, and MIT license. This fork focuses on REA and provides its own names and defaults. See [FORK-NOTICE.md](FORK-NOTICE.md).
 
 ## Why this exists
 
@@ -43,15 +43,15 @@ These three tools stay fixed during a session. DSH's other native tools remain a
 
 ## Installation
 
-Requires DSH **`0.2.1-rc.4` or `0.2.2-rc.1`** and a Node.js / npm setup able to run REA. Tested on Windows. Launch configuration is included for macOS and Linux, but those platforms have not been tested.
+Requires DSH **`0.2.1-rc.4`, `0.2.2-rc.1`, `0.2.2-rc.3`, `0.2.2-rc.5`, or `0.3.0-rc.3`** and a Node.js / npm setup able to run REA. Tested on Windows. Launch configuration is included for macOS and Linux, which have yet to be tested.
 
 Within the same DSH profile, do not install and enable this gateway alongside the upstream capability catalog (`@kirkchinese/dsh-capability-catalog`) or `@kirkchinese/dsh-rea`. Disable or uninstall other REA integrations before installing this gateway to avoid duplicate catalogs, controls, and connections. This plugin does not migrate or disable those integrations automatically.
 
-1. Download the prebuilt `dsh-rea-gateway-0.1.2.tgz` from [GitHub Release v0.1.2](https://github.com/MingoYung/dsh-rea-gateway/releases/tag/v0.1.2).
+1. Download the prebuilt `dsh-rea-gateway-0.1.4.tgz` from [GitHub Release v0.1.4](https://github.com/MingoYung/dsh-rea-gateway/releases/tag/v0.1.4).
 2. Use the **`dsh` command supplied by DSH Desktop** to install it into the desktop profile:
 
    ```sh
-   dsh plugin --profile desktop add ./dsh-rea-gateway-0.1.2.tgz
+   dsh plugin --profile desktop add ./dsh-rea-gateway-0.1.4.tgz
    ```
 
 3. Disable any previous direct REA MCP registration in DSH, such as an old `rea-mcp` entry. Keeping both registrations active continues to send the direct registration's full tool definitions.
@@ -78,6 +78,10 @@ The entry shows only the icon and REA at a fixed 60×24 px size, with single-lin
 REA state resolves in this order: **session override → global override → configured default**. Choosing default clears that override and follows the next layer. The master switch removes the three tools and catalog index. A session can explicitly enable REA while it is globally disabled.
 
 An off state blocks calls and changes the catalog visible to that session. Overrides persist in `DSH_HOME/dsh-rea-gateway/toggles.json`. UI changes update the running state; manual edits to the file require reloading the plugin.
+
+## 0.1.4 DSH compatibility update
+
+Adds DSH `0.2.2-rc.3`, `0.2.2-rc.5`, and `0.3.0-rc.3`, including Cordis 4.2.1 and Schemastery 3.20.1. Tests cover the attachment references that DSH 0.3 stores alongside raw image data. All 26 tests passed on the latest supported host, covering session overrides, lazy connection, and simulated MCP calls.
 
 ## 0.1.2 DSH compatibility update
 
